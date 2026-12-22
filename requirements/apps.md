@@ -58,15 +58,16 @@ and `resistance`. The hub already stores all of these.
 
 ## Pulse Timer
 
-No code yet. From the [scope](https://github.com/jackxuhong/pulse-timer):
+Ported from [GymClock](https://github.com/jackxuhong/gym_clock) 2.3.0. **Ported** = in the code, and the app runs on the
+tablet; each function hasn't been checked there one by one.
 
 | ID | Requirement | State |
 |---|---|---|
-| T-1 | Native app for the gym's Windows 8.1 touch tablet, replacing today's app | Planned |
-| T-2 | Large clock; interval and round timers from work and rest plans | Planned |
-| T-3 | Count laps and rounds as you go | Planned |
-| T-4 | Log lifts by exercise and set | Planned |
-| T-5 | The languages of today's app | Planned |
+| T-1 | Native app for the gym's Windows 8.1 touch tablet, replacing today's app | Ported |
+| T-2 | Large clock; interval and round timers from work and rest plans | Ported |
+| T-3 | Count laps and rounds as you go | Ported |
+| T-4 | Log lifts by exercise and set | Ported |
+| T-5 | The languages of today's app | Ported |
 | T-6 | Live data: time left, round, what's next | Planned |
 | T-7 | Send old sessions from the tablet to the hub | Planned |
 

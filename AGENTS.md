@@ -12,7 +12,7 @@ Each is its own git repo at `github.com/jackxuhong/<name>`, normally cloned side
 | `pulse-hub` | Home server and web page: Node 22, Express, React, Postgres |
 | `pulse-run` | Treadmill app: Kotlin, Android 7+ |
 | `pulse-ride` | Exercise bike app for Windows 8.1: scope only, no code yet |
-| `pulse-timer` | Gym timer for Windows 8.1: scope only, no code yet |
+| `pulse-timer` | Gym timer for Windows 8.1: C++17, Win32, Direct2D; no hub link yet |
 
 ## Where documents go
 

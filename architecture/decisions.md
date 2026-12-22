@@ -18,3 +18,4 @@ isn't written down there, it says so. Add a row when a choice affects more than 
 | 11 | 2026-12-14 | Deletes go to a recycle bin for 30 days | Nothing is lost by accident | Personal data stays for up to 30 days after a delete |
 | 12 | 2026-12-14 | Store metric plus the unit as entered, and keep the original record | A 25 lb dumbbell shows as 25 lb; later exports need no database change | Each workout is stored twice |
 | 13 | 2026-12-15 | Names per language (`en`, `zh`) beside the default `name` | Existing apps keep working | Each app has to choose which name to show |
+| 14 | 2026-12-22 | Port GymClock into Pulse Timer instead of rewriting it, and do it before changing Pulse Run | It already works on the real tablet; what is missing is the hub link. Only one person uses it, while Pulse Run is in daily use | The code is C++, unlike the other apps; Pulse Run's fixes wait |
