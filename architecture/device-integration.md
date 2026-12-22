@@ -1,8 +1,7 @@
 # Device integration
 
 What a device app (Pulse Run, Ride, Timer) must do to work with Pulse Hub and Home Assistant. Pulse Run is the working
-example. The full list of API calls is in the hub's
-[docs/api.md](https://github.com/jackxuhong/pulse-hub/blob/main/docs/api.md).
+example. The full list of API calls is in [api.md](api.md).
 
 ## Settings on the device
 

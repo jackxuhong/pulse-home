@@ -15,6 +15,7 @@ code.
 **Architecture**
 - [overview.md](architecture/overview.md): the parts, how data moves, where it is stored, who can do what
 - [device-integration.md](architecture/device-integration.md): what a device app must do to work with the hub; live data
+- [api.md](architecture/api.md): every hub API call
 - [workout-record.md](architecture/workout-record.md): the shared `pulse.workout/1` format
 - [decisions.md](architecture/decisions.md): the choices that shape all the apps, and why
 
@@ -31,12 +32,11 @@ code.
 ## What goes where
 
 - **Here:** anything two or more repos depend on.
-- **In the app's repo:** anything only that app needs, such as its build steps, the hub's
-  [API reference](https://github.com/jackxuhong/pulse-hub/blob/main/docs/api.md) and Pulse Run's
+- **In the app's repo:** anything only that app needs, such as its build steps and Pulse Run's
   [safety rules](https://github.com/jackxuhong/pulse-run/blob/main/SAFETY.md). Link to it from here; don't copy it.
 - **When a shared contract changes,** change it here first, then in the apps.
-- **Never here:** real names, workout data, passwords, or home-network addresses. The app repos are public; write this
-  one as if it is too.
+- **Never here:** real names, workout data, passwords, or home-network addresses. All Pulse repos are
+  public.
 
 ## Licence
 

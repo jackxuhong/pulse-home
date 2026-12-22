@@ -1,9 +1,7 @@
 # Workout record: `pulse.workout/1`
 
-The one format every Pulse app uses to send a finished workout to `POST /api/v1/workouts`. This page combines the
-copies in [pulse-hub](https://github.com/jackxuhong/pulse-hub/blob/main/docs/workout-record.md) and
-[pulse-run](https://github.com/jackxuhong/pulse-run/blob/main/docs/workout-record.md), checked against the hub's
-`server/records.js` and Pulse Run's `WorkoutRecord.kt` and `Session.kt`.
+The one format every Pulse app uses to send a finished workout to `POST /api/v1/workouts`. This is the only
+copy. The code behind it is the hub's `server/records.js`, and Pulse Run's `WorkoutRecord.kt` and `Session.kt`.
 
 ## Example
 
