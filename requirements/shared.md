@@ -1,0 +1,62 @@
+# Shared requirements
+
+What holds for every Pulse app, and how far each one is. Collected from the four repos' scopes and code on 2026-12-22.
+
+**Done** = in the code · **Part** = some of it is · **Planned** = in the app's scope, no code yet · **No** = not there,
+and see [open items](open-items.md) · **–** = doesn't apply
+
+| ID | Requirement | Hub | Run | Ride | Timer |
+|---|---|---|---|---|---|
+| **People** | | | | | |
+| S-1 | People are managed on the hub; devices download and cache them | Done | Done | Planned | Planned |
+| S-2 | A device has a Guest, whose workouts never leave it | – | Done | Planned | Planned |
+| S-3 | A device can keep people of its own, sent to the hub only when the user promotes them | Done | Part | Planned | Planned |
+| S-4 | A promoted person or exercise waits for an admin's approval | Done | – | – | – |
+| S-5 | A person's email never reaches a device | Done | Done | Planned | Planned |
+| S-6 | Names show in the app's language when the hub has one | Done | No | Planned | Planned |
+| **Workouts** | | | | | |
+| S-7 | Finished workouts are sent as [`pulse.workout/1`](../architecture/workout-record.md) | Done | Done | Planned | Planned |
+| S-8 | A device works fully with the hub down, and sends waiting workouts later | – | Done | Planned | Planned |
+| S-9 | Sending a workout twice never duplicates or changes it | Done | Done | Planned | Planned |
+| S-10 | Warm-up and cool-down are left out of the stats | – | Done | Planned | – |
+| S-11 | Test and simulator workouts stay out of real history | Done | Done | – | – |
+| S-12 | Start times are right even when a device clock is off | Done | Done | Planned | Planned |
+| S-13 | Older history can be brought in once, without duplicates | Part | – | Planned | Planned |
+| **Units and look** | | | | | |
+| S-14 | Stored in metric; shown in metric or imperial | Done | Done | Planned | Planned |
+| S-15 | Weights show in the unit they were lifted in | Done | – | – | Planned |
+| S-16 | Layouts come from the real screen size; nothing is stretched | – | Done | Planned | Planned |
+| S-17 | The Pulse look: amber on dark slate, one palette (below) | Done | Done | Planned | Planned |
+| **Live data** | | | | | |
+| S-18 | Live state over MQTT, found by Home Assistant on its own | – | Done | Planned | Planned |
+| **Safety, privacy and access** | | | | | |
+| S-19 | Nothing outside the app can control a machine | Done | Done | Planned | – |
+| S-20 | Changing or deleting shared data needs the admin password | Done | – | – | – |
+| S-21 | Deletes can be undone for 30 days | Done | – | – | – |
+| S-22 | No personal data, passwords or network details in any repo | Done | Done | Done | Done |
+
+Notes:
+
+- **S-3, Run:** device-only people work, but there is no way to promote one in the app yet.
+- **S-13, Hub:** the importer reads Pulse JSON only. The older apps' CSV files need a sample export from each device.
+- **S-6, S-12, S-14, S-15, S-19 for Ride and Timer:** these follow from the hub's design but aren't spelled out in those
+  repos' scopes. Confirm them at review.
+
+## Palette
+
+The same values are in the hub's `web/src/styles.css` and Pulse Run's `Kit.kt`.
+
+| Use | Colour | Use | Colour |
+|---|---|---|---|
+| Background | `#0E1417` | Accent (amber) | `#FFB547` |
+| Panel | `#172127` | Text on accent | `#241703` |
+| Panel, raised | `#1E2A31` | Good | `#5FD38D` |
+| Line | `#26333A` | Bad | `#FF6159` |
+| Text | `#EEF3F4` | Blue | `#4FA3FF` |
+| Muted text | `#8798A0` | Zone 1 | `#8AA7B6` |
+
+Heart-rate zones 0 to 5 use line, zone 1, blue, good, accent, bad.
+
+## Not in scope for now
+
+Any cloud service, riding against other people, and coaching. Coaching is listed as "later" for the hub.

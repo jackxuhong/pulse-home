@@ -1,0 +1,79 @@
+# Running the device apps
+
+Only Pulse Run exists today. Add Pulse Ride and Pulse Timer here when they have a first version.
+
+## Pulse Run: install
+
+You need the treadmill console (Android 7 or newer) with USB debugging on, and a computer with `adb`.
+
+1. On GitHub, open **Actions → Build**, pick the newest run on `main`, and download **pulse-run-apk**. You need to be
+   signed in, and GitHub deletes old builds after a while (90 days unless changed). Unzip it.
+2. Install it:
+   ```sh
+   adb install pulse-run-main.apk
+   ```
+3. Plug in the motor board's USB cable. When Android asks, tick *Always open Pulse Run*.
+
+To try it without a treadmill, see
+[the emulator steps](https://github.com/jackxuhong/pulse-run#try-it-without-a-treadmill-android-emulator-on-a-mac).
+
+## Pulse Run: set up
+
+In **Settings** (the gear on the home screen):
+
+1. **Pulse Hub address:** `http://<server>:8080`. It should say *reached*.
+2. **This treadmill's name:** change it only if you have more than one. Do it before the first run, because it goes into
+   every record and the Home Assistant sensors.
+3. **Live data to the hub:** needs the [MQTT broker](hub.md#mqtt-broker). Turn it off if you don't have one.
+4. **Heart-rate strap:** wear it, then pick it.
+5. **Treadmill:** *Motor board only* is the clearest choice on a real console. *Automatic* uses the simulator if no board
+   is found within about 6 seconds of starting.
+6. Warm-up, cool-down, easy pace, units, and starting with the console.
+
+## Pulse Run: check before anyone uses it
+
+After each install or update, with nobody on the belt and the safety key in reach:
+
+1. There is no blue **SIMULATOR** badge, and **Settings → Treadmill** says the motor board is connected.
+2. Start a free run. The belt starts slowly and speeds up gently.
+3. The console's STOP key stops the belt.
+4. Start again and pull the safety key. The belt stops, and Resume stays off until the key has been back for 3 seconds.
+5. End the run. The belt stops and the incline goes back to 0.
+
+If any of these fails, don't use the treadmill with the app. The full rules are in
+[SAFETY.md](https://github.com/jackxuhong/pulse-run/blob/main/SAFETY.md).
+
+## Pulse Run: update
+
+**Today an update means uninstalling first,** because each build is signed with a different key
+([open item 1](../requirements/open-items.md)). `adb install -r` fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
+Uninstalling deletes everything the app keeps on the console.
+
+1. In **Settings**, tap **Sync with the hub now** and wait for **0 waiting to send**.
+2. Check the latest runs in the hub's web page. A run the hub refused isn't in the waiting count.
+3. Note the settings and any people kept on this treadmill only. Keep your GPX files. Guest runs, device-only people's
+   runs, and simulator runs that weren't sent will be lost.
+4. Uninstall and install:
+   ```sh
+   adb uninstall app.pulse.run
+   adb install pulse-run-main.apk
+   ```
+5. Set it up again and do the check above.
+
+Once builds share one key, `adb install -r` is enough and keeps everything.
+
+## Pulse Run: when something is wrong
+
+| What you see | Likely cause | Do |
+|---|---|---|
+| Hub address says *can't reach it* | Hub down, wrong address, or the network blocks it | From another machine on the same network, open `http://<server>:8080/api/v1/health`. Runs wait safely meanwhile |
+| *N waiting to send* doesn't go down | As above, or the hub answers with an error | Look in the [hub's log](hub.md#when-something-is-wrong) |
+| A new person isn't there | Lists refresh about every 10 minutes, and show approved people only | Approve them on the hub, then **Sync with the hub now** |
+| A run isn't on the hub | Guest, device-only person, simulator run, or too short to save (under a minute and under 200 m) | The note on the summary screen says which |
+| SIMULATOR badge on a real treadmill | No board was found at start | Check the USB cable. Choose *Motor board only* |
+| "Motor board not found" or "Waiting for USB permission" | Cable, or permission not given | Plug it in again and accept Android's question |
+| Safety key message won't clear | The key isn't seated | Seat it and wait 3 seconds |
+| **Runaway belt alarm** | The belt moved with no workout running | Pull the safety key and turn the treadmill off at the switch. Find the cause before using it again |
+| No sensors in Home Assistant | Broker missing, or it refuses anonymous clients | See [MQTT broker](hub.md#mqtt-broker) |
+
+To read the app's log: `adb logcat -s PulseHub PulseMqtt PulseBoard PulseFtms`

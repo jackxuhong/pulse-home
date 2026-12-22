@@ -1,0 +1,35 @@
+# Builds and releases
+
+## What CI does
+
+| Repo | On every pull request and push to `main` | On a `v*` tag |
+|---|---|---|
+| pulse-hub | Tests against Postgres 16, builds the web page and the image | Also publishes `ghcr.io/jackxuhong/pulse-hub:<tag>` and `:latest` |
+| pulse-run | Unit tests, builds the APK and keeps it with the run | Also makes a GitHub release with the APK |
+| pulse-ride, pulse-timer | Nothing yet | Nothing yet |
+
+No repo has a version tag yet, so there are no published images or releases.
+
+## Make a release
+
+1. For Pulse Run, settle the signing key first ([open item 1](../requirements/open-items.md)).
+2. Set the version:
+   - **hub:** `version` in `package.json` and `VERSION` in `server/app.js`; they must match.
+   - **run:** `versionName` in `app/build.gradle.kts`, and raise `versionCode` by one.
+3. Merge to `main` and wait for a green build.
+4. Tag it and push the tag:
+   ```sh
+   git tag v0.1.0 && git push origin v0.1.0
+   ```
+5. The first time for the hub, check on GitHub whether the package is public or private. A private one needs
+   `docker login ghcr.io` on the server.
+6. Upgrade the [hub](hub.md#upgrade) or the [console](devices.md#pulse-run-update). With a published image, use
+   `docker pull` instead of building, and name the version rather than `latest`.
+
+## When a change touches more than one repo
+
+1. Change the contract here first.
+2. Release the **hub** first. It must accept both the old and the new form, since devices are updated by hand and may
+   stay on an old version for long.
+3. Then release the device apps.
+4. Drop the old form only when no device sends it. `app` and `app_version` on the stored workouts show what is in use.
