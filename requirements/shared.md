@@ -9,7 +9,7 @@ and see [open items](open-items.md) · **–** = doesn't apply
 |---|---|---|---|---|---|
 | **People** | | | | | |
 | S-1 | People are managed on the hub; devices download and cache them | Done | Done | Planned | Planned |
-| S-2 | A device has a Guest, whose workouts never leave it | – | Done | Planned | Planned |
+| S-2 | A device has a Guest, whose workouts never leave it | – | Done | Part | Planned |
 | S-3 | A device can keep people of its own, sent to the hub only when the user promotes them | Done | Part | Planned | Planned |
 | S-4 | A promoted person or exercise waits for an admin's approval | Done | – | – | – |
 | S-5 | A person's email never reaches a device | Done | Done | Planned | Planned |
@@ -18,19 +18,19 @@ and see [open items](open-items.md) · **–** = doesn't apply
 | S-7 | Finished workouts are sent as [`pulse.workout/1`](../architecture/workout-record.md) | Done | Done | Planned | Planned |
 | S-8 | A device works fully with the hub down, and sends waiting workouts later | – | Done | Planned | Planned |
 | S-9 | Sending a workout twice never duplicates or changes it | Done | Done | Planned | Planned |
-| S-10 | Warm-up and cool-down are left out of the stats | – | Done | Planned | – |
-| S-11 | Test and simulator workouts stay out of real history | Done | Done | – | – |
+| S-10 | Warm-up and cool-down are left out of the stats | – | Done | No | – |
+| S-11 | Test and simulator workouts stay out of real history | Done | Done | No | – |
 | S-12 | Start times are right even when a device clock is off | Done | Done | Planned | Planned |
 | S-13 | Older history can be brought in once, without duplicates | Part | – | Planned | Planned |
 | **Units and look** | | | | | |
 | S-14 | Stored in metric; shown in metric or imperial | Done | Done | Planned | Planned |
 | S-15 | Weights show in the unit they were lifted in | Done | – | – | Planned |
-| S-16 | Layouts come from the real screen size; nothing is stretched | – | Done | Planned | Planned |
-| S-17 | The Pulse look: amber on dark slate, one palette (below) | Done | Done | Planned | Planned |
+| S-16 | Layouts come from the real screen size; nothing is stretched | – | Done | Part | Planned |
+| S-17 | The Pulse look: amber on dark slate, one palette (below) | Done | Done | Done | Planned |
 | **Live data** | | | | | |
 | S-18 | Live state over MQTT, found by Home Assistant on its own | – | Done | Planned | Planned |
 | **Safety, privacy and access** | | | | | |
-| S-19 | Nothing outside the app can control a machine | Done | Done | Planned | – |
+| S-19 | Nothing outside the app can control a machine | Done | Done | Done | – |
 | S-20 | Changing or deleting shared data needs the admin password | Done | – | – | – |
 | S-21 | Deletes can be undone for 30 days | Done | – | – | – |
 | S-22 | No personal data, passwords or network details in any repo | Done | Done | Done | Done |
@@ -38,6 +38,10 @@ and see [open items](open-items.md) · **–** = doesn't apply
 Notes:
 
 - **S-3, Run:** device-only people work, but there is no way to promote one in the app yet.
+- **Ride (2026-12-23, ported from Echelon Console):** S-2, Guest rides aren't kept at all. S-10, the summary and the
+  saved totals include warm-up and cool-down ([open item 17](open-items.md)). S-11, `--sim` rides are saved like real
+  ones; it's a development switch, not used on the tablet. S-16, one 1366x768 layout scaled evenly to the screen, with
+  bars at the sides if the shape differs: nothing is stretched, but nothing reflows either.
 - **S-13, Hub:** the importer reads Pulse JSON only. The older apps' CSV files need a sample export from each device.
 - **S-6, S-12, S-14, S-15, S-19 for Ride and Timer:** these follow from the hub's design but aren't spelled out in those
   repos' scopes. Confirm them at review.

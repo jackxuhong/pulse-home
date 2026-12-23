@@ -18,7 +18,6 @@ item once it is settled, and record the outcome where it belongs. Numbers are no
 | 4 | timer | The scope puts lifts in a `timer` block, but the hub reads sets only from `strength.sets`. As scoped, lifts would be stored but never show as sets. | Send lifts in `strength.sets`; keep plan, rounds and laps in `timer`. |
 | 5 | timer | `"activity": "timer"` is filed as `other` unless there are sets or a `kind`. | Send `kind` every time. |
 | 7 | ride, timer | Live-data topics and payloads aren't defined. | `pulse/ride/<device>/…` and `pulse/timer/<device>/…`, with the same rules as Run. |
-| 8 | ride | Language and toolkit for Windows 8.1. Timer settled it for itself: C++ with Win32 and Direct2D, as in GymClock and today's bike app, both used on the real tablet. | The same for Ride: port [echelon_win](https://github.com/jackxuhong/echelon_win). |
 
 ## Smaller gaps
 
@@ -31,6 +30,9 @@ item once it is settled, and record the outcome where it belongs. Numbers are no
 | 13 | run | After a pause, sample times on the hub are early by the length of the pause. See [workout-record.md](../architecture/workout-record.md#cardio-samples). |
 | 14 | hub | Importers for the older apps' CSV files need a sample export from each device. |
 | 15 | hub | `HOST`, `PGSSL_VERIFY`, `PULSE_MAX_UPLOAD`, `PULSE_LOG_REQUESTS` and `PULSE_WEB_DIR` work but aren't in its README. They are in [operations/hub.md](../operations/hub.md#settings). |
+| 16 | ride | Programs differ from the first scope: the bike app has Hills, Intervals, Pyramid, Fat burn and Cardio, not Pulse Run's Long climb. Its Hills and Pyramid are fixed resistance steps, not Run's lengths and levels 1-5. Keep the bike's set, or line them up with Run? |
+| 17 | ride | Warm-up and cool-down count in the ride's totals (time, distance, power, calories, heart rate), on the summary and in the saved CSV. Each sample is marked with its phase, so the main part can be worked out when sending to the hub. |
+| 18 | ride | `--sim` rides are saved like real ones, with no marker. It's a development switch, but a record sent from one should carry `"simulated": true`. |
 
 ## Questions
 

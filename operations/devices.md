@@ -1,6 +1,19 @@
 # Running the device apps
 
-Only Pulse Run exists today. Add Pulse Ride and Pulse Timer here when they have a first version.
+Pulse Run and Pulse Ride have a first version. Add Pulse Timer here when it has one.
+
+## Pulse Ride: install
+
+Pulse Ride's own [RELEASING.md](https://github.com/jackxuhong/pulse-ride/blob/main/docs/RELEASING.md) has the full
+steps. In short:
+
+1. Pair the bike, and the heart-rate strap if you use one, in Windows' Bluetooth settings.
+2. Download `PulseRide-<version>.zip` from the repo's Releases, or from the newest run on **Actions → build**
+   (**pulse-ride**), unzip it on the tablet and run `install.cmd`.
+3. The first install copies Echelon Console's profiles, rides and routes, and leaves Echelon Console as it was. Close
+   Echelon Console first: only one app can use the bike at a time.
+
+Pulse Ride has no hub settings yet; it keeps everything on the tablet.
 
 ## Pulse Run: install
 

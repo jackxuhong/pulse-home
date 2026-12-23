@@ -6,7 +6,8 @@
 |---|---|---|
 | pulse-hub | Tests against Postgres 16, builds the web page and the image | Also publishes `ghcr.io/jackxuhong/pulse-hub:<tag>` and `:latest` |
 | pulse-run | Unit tests, builds the APK and keeps it with the run | Also makes a GitHub release with the APK |
-| pulse-ride, pulse-timer | Nothing yet | Nothing yet |
+| pulse-ride | Builds, runs the self-checks, draws every screen, tries the installer, keeps the zip and the pictures with the run | Also makes a GitHub release with the zip, which installed tablets offer as an update |
+| pulse-timer | Nothing yet | Nothing yet |
 
 No repo has a version tag yet, so there are no published images or releases.
 

@@ -42,19 +42,28 @@ A run is saved only if its main part lasted at least a minute or covered at leas
 
 ## Pulse Ride
 
-No code yet. From the [scope](https://github.com/jackxuhong/pulse-ride):
+Ported from [Echelon Console](https://github.com/jackxuhong/echelon_win) 1.2.2 on 2026-12-23. **Ported** = in the code;
+CI builds it, draws its screens with a simulated bike and tries the installer, but Pulse Ride itself hasn't been tried
+on the tablet or the bike yet. Echelon Console, the same code, is in use there.
 
 | ID | Requirement | State |
 |---|---|---|
-| B-1 | Native app for the bike's Windows 8.1 touch tablet, replacing today's app | Planned |
-| B-2 | Read cadence, speed, power and resistance over Bluetooth; set resistance | Planned |
-| B-3 | Free ride, and the same four programs as Pulse Run | Planned |
-| B-4 | Heart rate from a Bluetooth strap, with zones | Planned |
-| B-5 | "Who's riding?" home screen; ride screen with tiles, chart, pause and end | Planned |
-| B-6 | Send old rides from the tablet to the hub | Planned |
+| B-1 | Native app for the bike's Windows 8.1 touch tablet, replacing today's app; its data copied on first install | Ported |
+| B-2 | Read cadence and resistance over Bluetooth, set resistance; speed and power worked out from them | Ported |
+| B-3 | Free ride, and preset programs: Hills, Intervals, Pyramid, Fat burn, Cardio; 20-45 minutes | Ported |
+| B-4 | Heart rate from a Bluetooth strap, with zones; Fat burn and Cardio steer resistance by heart rate | Ported |
+| B-5 | "Who's riding?" home screen; ride screen with tiles, chart, pause and end; history per person | Ported |
+| B-6 | GPX routes: resistance follows the road's grade for the rider's weight | Ported |
+| B-7 | Updates itself from the repo's GitHub Releases | Ported |
+| B-8 | Hub link: people from the hub, rides sent from an outbox | Planned |
+| B-9 | Live data: cadence, power, resistance, heart rate | Planned |
+| B-10 | Send old rides from the tablet to the hub | Planned |
 
-Its records use `"app": "pulse-ride"`, `"activity": "bike"`, a `bike` block, and samples with `cadence_rpm`, `power_w`
-and `resistance`. The hub already stores all of these.
+The programs differ from the first scope, which named Pulse Run's four (Hills, Intervals, Pyramid, Long climb). The
+port keeps the bike app's own; see [open items](open-items.md).
+
+Its records will use `"app": "pulse-ride"`, `"activity": "bike"`, a `bike` block, and samples with `cadence_rpm`,
+`power_w` and `resistance`. The hub already stores all of these.
 
 ## Pulse Timer
 

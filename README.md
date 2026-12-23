@@ -7,7 +7,7 @@ code.
 |---|---|---|---|
 | [pulse-hub](https://github.com/jackxuhong/pulse-hub) | Home server: profiles, exercises, workout history, web page | Docker + Postgres | 0.1.0, no version tagged yet |
 | [pulse-run](https://github.com/jackxuhong/pulse-run) | Treadmill app | Treadmill console, Android 7+ | 1.1.0, no version tagged yet |
-| [pulse-ride](https://github.com/jackxuhong/pulse-ride) | Exercise bike app | Windows 8.1 tablet | Scope only, no code |
+| [pulse-ride](https://github.com/jackxuhong/pulse-ride) | Exercise bike app | Windows 8.1 tablet | Ported from Echelon Console 1.2.2 on 2026-12-23, not yet tried on the tablet; no hub link yet, no version tagged yet |
 | [pulse-timer](https://github.com/jackxuhong/pulse-timer) | Gym timer | Windows 8.1 tablet | Ported from GymClock, runs on the tablet; no hub link yet, no version tagged yet |
 
 ## Documents
