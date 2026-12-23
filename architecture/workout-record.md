@@ -83,6 +83,19 @@ Two things to know when reading Pulse Run's data:
 - **Time stops while the belt is stopped.** `t` counts active seconds, so after a pause a point's clock time on the hub
   is early by the length of the pause.
 
+## Pulse Ride's records
+
+`"app": "pulse-ride"`, `"activity": "bike"`, `"kind": "cardio"`, id `ride-<device>-<start ms>`.
+
+- **`program`:** `{"kind": "free"}`, `{"kind": "plan", "name": "Hills", "length_min": 30}` or
+  `{"kind": "route", "name": "…", "length_km": 4.6}`.
+- **Totals** are the main part, as for Pulse Run: `duration_s` is its seconds of riding, `moving_s` those with the pedals
+  turning. Calories come from power and weight; `climb_m` only for routes.
+- **`bike` block:** `avg_power_w`, `max_power_w`, `avg_cadence_rpm`, `max_cadence_rpm`, `avg_speed_kmh`, `max_speed_kmh`,
+  `avg_resistance`, `max_resistance`, and `total_s`, the whole ride with warm-up, cool-down and pauses.
+- **Samples:** one a second of riding, warm-up and cool-down included: `t`, `phase`, `cadence_rpm`, `speed_kmh`,
+  `power_w`, `resistance`, `hr`, `distance_m`, and `elevation_m` on routes. As with Pulse Run, `t` stops during pauses.
+
 ## Strength: `strength.sets`
 
 ```json

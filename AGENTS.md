@@ -11,7 +11,7 @@ Each is its own git repo at `github.com/jackxuhong/<name>`, normally cloned side
 | `pulse-home` | Shared documents (this repo) |
 | `pulse-hub` | Home server and web page: Node 22, Express, React, Postgres |
 | `pulse-run` | Treadmill app: Kotlin, Android 7+ |
-| `pulse-ride` | Exercise bike app for Windows 8.1: C++17, Win32, Direct2D, Bluetooth LE; no hub link yet |
+| `pulse-ride` | Exercise bike app for Windows 8.1: C++17, Win32, Direct2D, Bluetooth LE; hub link without live data |
 | `pulse-timer` | Gym timer for Windows 8.1: C++17, Win32, Direct2D; no hub link yet |
 
 ## Where documents go

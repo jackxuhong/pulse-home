@@ -42,9 +42,11 @@ A run is saved only if its main part lasted at least a minute or covered at leas
 
 ## Pulse Ride
 
-Ported from [Echelon Console](https://github.com/jackxuhong/echelon_win) 1.2.2 on 2026-12-23. **Ported** = in the code;
-CI builds it, draws its screens with a simulated bike and tries the installer, but Pulse Ride itself hasn't been tried
-on the tablet or the bike yet. Echelon Console, the same code, is in use there.
+Ported from [Echelon Console](https://github.com/jackxuhong/echelon_win) 1.2.2 on 2026-12-23, and the hub link added
+the same day. **Ported** = in the code; CI builds it, draws its screens with a simulated bike and tries the installer,
+but Pulse Ride itself hasn't been tried on the tablet or the bike yet. Echelon Console, the same code, is in use there.
+**Done** for the hub link = in the code and tried in CI against a stand-in hub, with each record checked by the hub's own
+code; not yet against the real hub.
 
 | ID | Requirement | State |
 |---|---|---|
@@ -55,15 +57,15 @@ on the tablet or the bike yet. Echelon Console, the same code, is in use there.
 | B-5 | "Who's riding?" home screen; ride screen with tiles, chart, pause and end; history per person | Ported |
 | B-6 | GPX routes: resistance follows the road's grade for the rider's weight | Ported |
 | B-7 | Updates itself from the repo's GitHub Releases | Ported |
-| B-8 | Hub link: people from the hub, rides sent from an outbox | Planned |
+| B-8 | Hub link: people from the hub, rides sent from an outbox; address and name in Settings | Done |
 | B-9 | Live data: cadence, power, resistance, heart rate | Planned |
-| B-10 | Send old rides from the tablet to the hub | Planned |
+| B-10 | Send old rides from the tablet to the hub | Done |
 
 The programs differ from the first scope, which named Pulse Run's four (Hills, Intervals, Pyramid, Long climb). The
 port keeps the bike app's own; see [open items](open-items.md).
 
-Its records will use `"app": "pulse-ride"`, `"activity": "bike"`, a `bike` block, and samples with `cadence_rpm`,
-`power_w` and `resistance`. The hub already stores all of these.
+Its records are described in [workout-record.md](../architecture/workout-record.md#pulse-rides-records), and how it
+works with the hub in [device-integration.md](../architecture/device-integration.md#how-pulse-ride-does-it).
 
 ## Pulse Timer
 

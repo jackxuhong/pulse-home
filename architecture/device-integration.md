@@ -50,6 +50,28 @@ example. The full list of API calls is in [api.md](api.md).
 
 Workouts from a simulator carry `"simulated": true` and stay on the device unless the user switches sending on.
 
+## How Pulse Ride does it
+
+Pulse Ride follows the rules above, with these choices of its own (in `src/hub.cpp`, `src/record.cpp` and
+`src/store.cpp`):
+
+- **Settings:** hub address and device name in `Data\settings.txt`, changed on its Settings screen. The address is built
+  in as `http://pulse-hub:8080`, a name and not a number, so the repo holds no home-network address: give the hub that
+  name on the home network's DNS, or type the real address in Settings. An empty address means no hub. The device name
+  defaults to `bike`.
+- **People:** each person is a folder in `Data\`, so a hub person gets one too, with `hub_id` in its `profile.txt`.
+  A person already on the tablet is linked to the hub person with the **same name** (any case), so their earlier rides
+  become that person's. Name, age and weight then come from the hub and can't be changed on the tablet; a rename on the
+  hub renames the folder. Someone the hub stops listing is kept, with their rides, as a person on the tablet only.
+  There is no "promote to hub" yet: add the person on the hub with the same name instead.
+- **Rides:** a hub person's finished ride is saved as its CSV first, then built into a record in `Data\Outbox\`.
+  The outbox is sent after each ride, at start and every minute. Ids of rides the hub has go into `Outbox\sent.txt`;
+  a ride the hub refuses is kept as `.refused`.
+- **Earlier rides:** Settings → **Send earlier rides** queues every saved ride of the hub people that isn't sent or
+  waiting. Record ids come from the start time, so a ride is never stored twice.
+- **Simulator:** rides on the `--sim` bike are marked `simulated` in their CSV and never sent.
+- **Not yet:** live data over MQTT ([open item 7](../requirements/open-items.md)).
+
 ## Clock correction
 
 Some devices have no internet time. If `device_time_ms` differs from the hub's clock by more than 2 minutes

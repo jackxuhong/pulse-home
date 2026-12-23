@@ -7,7 +7,7 @@ service.
 flowchart LR
   subgraph gym[Gym devices]
     run["Pulse Run<br/>treadmill, Android"]
-    ride["Pulse Ride<br/>bike, Windows<br/>(planned)"]
+    ride["Pulse Ride<br/>bike, Windows"]
     timer["Pulse Timer<br/>gym timer, Windows<br/>(planned)"]
   end
   subgraph server[Home server]
@@ -20,7 +20,7 @@ flowchart LR
   zwift["Zwift and similar"]
 
   run -->|HTTP| hub
-  ride -.->|HTTP| hub
+  ride -->|HTTP| hub
   timer -.->|HTTP| hub
   run -->|live data| mqtt
   ride -.->|live data| mqtt
@@ -51,7 +51,7 @@ Solid lines exist today; dotted lines are planned.
 | Pulse Hub | Node 22, Express 5, React 19 (Vite), Postgres 13+ | `server/` API, `web/` page, `db/migrations/` schema; one Docker image |
 | Pulse Run | Kotlin, Android 7+ (API 24), Eclipse Paho for MQTT | `core` (protocol, safety, workouts; no Android needed) and `app` (USB, Bluetooth, hub link, screens) |
 | Pulse Timer | C++17, Win32, Direct2D; one exe, Windows 8.1+ (32-bit). Hub link not built yet | `engine.h` (timers), `store.cpp` (files on the tablet), `main.cpp` (screens) |
-| Pulse Ride | C++17, Win32, Direct2D, Win32 Bluetooth LE; one exe, Windows 8.1+ (32-bit). Hub link not built yet | `workout.h` (rides, presets, power), `bike.cpp` (bike and strap), `store.cpp` (files on the tablet), `main.cpp` (screens) |
+| Pulse Ride | C++17, Win32, Direct2D, Win32 Bluetooth LE; one exe, Windows 8.1+ (32-bit). Hub link without live data | `workout.h` (rides, presets, power), `bike.cpp` (bike and strap), `store.cpp` (files on the tablet), `record.cpp` (rides as records), `hub.cpp` (people, outbox), `main.cpp` (screens) |
 | MQTT broker | Mosquitto, as named in the hub's first scope | Not part of the hub's image. Devices expect it on the hub's host name |
 
 ## How data moves

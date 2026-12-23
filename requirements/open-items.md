@@ -31,8 +31,9 @@ item once it is settled, and record the outcome where it belongs. Numbers are no
 | 14 | hub | Importers for the older apps' CSV files need a sample export from each device. |
 | 15 | hub | `HOST`, `PGSSL_VERIFY`, `PULSE_MAX_UPLOAD`, `PULSE_LOG_REQUESTS` and `PULSE_WEB_DIR` work but aren't in its README. They are in [operations/hub.md](../operations/hub.md#settings). |
 | 16 | ride | Programs differ from the first scope: the bike app has Hills, Intervals, Pyramid, Fat burn and Cardio, not Pulse Run's Long climb. Its Hills and Pyramid are fixed resistance steps, not Run's lengths and levels 1-5. Keep the bike's set, or line them up with Run? |
-| 17 | ride | Warm-up and cool-down count in the ride's totals (time, distance, power, calories, heart rate), on the summary and in the saved CSV. Each sample is marked with its phase, so the main part can be worked out when sending to the hub. |
-| 18 | ride | `--sim` rides are saved like real ones, with no marker. It's a development switch, but a record sent from one should carry `"simulated": true`. |
+| 17 | ride | Warm-up and cool-down count in the totals on the summary screen and in the saved CSV. The records sent to the hub count the main part only, so the two can differ. |
+| 19 | ride | No way to promote a person kept on the tablet. A person already there is linked by name when the hub lists someone with the same name. |
+| 20 | ride, run | Pulse Ride has `http://pulse-hub:8080` built in as the hub address; Pulse Run has none. Give the hub that DNS name, or set the address on each device. |
 
 ## Questions
 

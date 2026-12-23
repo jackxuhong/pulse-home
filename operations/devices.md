@@ -13,7 +13,28 @@ steps. In short:
 3. The first install copies Echelon Console's profiles, rides and routes, and leaves Echelon Console as it was. Close
    Echelon Console first: only one app can use the bike at a time.
 
-Pulse Ride has no hub settings yet; it keeps everything on the tablet.
+## Pulse Ride: set up
+
+On the home screen, tap **Settings**:
+
+1. **Pulse Hub address:** `http://pulse-hub:8080` is built in. If the hub's server isn't known by that name on the home
+   network, type its address, like `http://<server>:8080`, and tap **Save**. It should say **Reached** within a minute.
+   Empty keeps every ride on the tablet.
+2. **This bike's name:** `bike`. Change it only before the first ride is sent, because it goes into each ride's id.
+3. People from the hub appear on the home screen. Someone already on the tablet with the same name as a hub person
+   becomes that person, with their rides.
+4. **Send earlier rides** puts the rides already on the tablet of the people from the hub in the outbox. **Sync now**
+   sends them at once instead of within a minute.
+
+## Pulse Ride: when something is wrong
+
+| What you see | Likely cause | Do |
+|---|---|---|
+| Settings says *Can't reach it: no such name on the network* | The tablet doesn't know `pulse-hub` | Add that name to the home network's DNS, or type the server's address |
+| *Can't reach it: nothing answers at that address* | Hub down, wrong port, or the network blocks it | Open `http://<server>:8080/api/v1/health` from another machine. Rides wait safely meanwhile |
+| A person isn't there | Lists refresh about every 10 minutes, and show approved people only | Approve them on the hub, then **Sync now** on the home screen's Settings |
+| A ride isn't on the hub | Guest, a person kept on the tablet, a simulated ride, or under a minute of the main part | The summary screen's note says whether it went |
+| *N refused by the hub* | The hub couldn't take those records | They're kept in `Data\Outbox` as `.refused`; look in the [hub's log](hub.md#when-something-is-wrong) |
 
 ## Pulse Run: install
 
