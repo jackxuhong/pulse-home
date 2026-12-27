@@ -10,7 +10,7 @@ token. Errors look like `{"error": "...", "details": [...]}`.
 
 | Call | What it does |
 |---|---|
-| `GET /profiles` | `{"profiles": [...], "server_time_ms"}`. Each profile: `id, name, names, age, birth_year, sex, weight_kg, weight, weight_unit, height_cm, max_hr, units, settings, status`. Only approved people; email is never sent to devices. `settings` holds per-device presets, keyed by device kind (e.g. `{"treadmill": {...}}`). `names` holds the name per language (`en`, `zh`), e.g. `{"zh": "奶奶"}`: show `names[app language]`, or `name` if it isn't there. |
+| `GET /profiles` | `{"profiles": [...], "server_time_ms"}`. Each profile: `id, name, names, age, birth_year, sex, weight_kg, weight, weight_unit, height_cm, max_hr, units, settings, status`. Only approved people, oldest first (no birth year: last); email is never sent to devices. `settings` holds per-device presets, keyed by device kind (e.g. `{"treadmill": {...}}`). `names` holds the name per language (`en`, `zh`), e.g. `{"zh": "奶奶"}`: show `names[app language]`, or `name` if it isn't there. |
 | `GET /profiles/:id` | One profile; a device can use it to see whether a promoted person has been approved (`status`). |
 | `GET /exercises` | `{"body_parts": [...], "exercises": [{id, name, body_part, kind, default_unit, notes, status}]}`, grouped by body part. |
 | `POST /workouts` | One `pulse.workout/1` record ([format](workout-record.md)). `201` stored, `409` already stored (treat as sent), `422` the record has problems (listed in `details`), `400` not JSON. |
