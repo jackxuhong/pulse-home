@@ -69,11 +69,10 @@ keeps all data. Nothing needs copying to the tablet after the first install.
 
 You need the treadmill console (Android 7 or newer) with USB debugging on, and a computer with `adb`.
 
-1. On GitHub, open **Actions → Build**, pick the newest run on `main`, and download **pulse-run-apk**. You need to be
-   signed in, and GitHub deletes old builds after a while (90 days unless changed). Unzip it.
+1. Download `pulse-run-v<version>.apk` from the repo's [Releases](https://github.com/jackxuhong/pulse-run/releases).
 2. Install it:
    ```sh
-   adb install pulse-run-main.apk
+   adb install pulse-run-v*.apk
    ```
 3. Plug in the motor board's USB cable. When Android asks, tick *Always open Pulse Run*.
 
@@ -93,6 +92,10 @@ In **Settings** (the gear on the home screen):
    is found within about 6 seconds of starting.
 6. Warm-up, cool-down, easy pace, units, and starting with the console.
 
+**On a separate network,** such as one for smart devices: let the console reach the hub's server on TCP port 8080 (and
+1883 for live data). Nothing needs to connect back to it, and it needs no internet. If the hub's name doesn't resolve
+there, use the server's address.
+
 ## Pulse Run: check before anyone uses it
 
 After each install or update, with nobody on the belt and the safety key in reach:
@@ -108,22 +111,41 @@ If any of these fails, don't use the treadmill with the app. The full rules are 
 
 ## Pulse Run: update
 
-**Today an update means uninstalling first,** because each build is signed with a different key
-([open item 1](../requirements/open-items.md)). `adb install -r` fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
-Uninstalling deletes everything the app keeps on the console.
+With nobody on the treadmill, install the new build over the old one, then do the check above. Everything on the console
+is kept.
 
-1. In **Settings**, tap **Sync with the hub now** and wait for **0 waiting to send**.
-2. Check the latest runs in the hub's web page. A run the hub refused isn't in the waiting count.
-3. Note the settings and any people kept on this treadmill only. Keep your GPX files. Guest runs, device-only people's
-   runs, and simulator runs that weren't sent will be lost.
-4. Uninstall and install:
-   ```sh
-   adb uninstall app.pulse.run
-   adb install pulse-run-main.apk
-   ```
-5. Set it up again and do the check above.
+```sh
+adb install -r pulse-run-v*.apk
+```
 
-Once builds share one key, `adb install -r` is enough and keeps everything.
+If it fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, don't uninstall: that deletes everything the app keeps on the
+console. The build has the wrong key; get one from Releases. Only builds before 1.1.1 each had their own key.
+
+## Pulse Run: switch from STRIDE, and back
+
+[STRIDE](https://github.com/keranm/strideApp) (`dev.stride.hud`) can stay installed, switched off, with its data. **Never
+leave both switched on:** each takes the motor board from the other. Do this with nobody on the treadmill, then do the
+[check](#pulse-run-check-before-anyone-uses-it).
+
+To Pulse Run:
+
+```sh
+adb shell pm disable-user --user 0 dev.stride.hud
+adb install -r pulse-run-v*.apk
+adb shell pm enable app.pulse.run
+adb shell am start -n app.pulse.run/.MainActivity
+```
+
+Back to STRIDE:
+
+```sh
+adb shell pm disable-user --user 0 app.pulse.run
+adb shell pm enable dev.stride.hud
+adb shell am start -n dev.stride.hud/.MainActivity
+```
+
+Open the app once after switching, as above, or it won't start with the console. Runs done in STRIDE don't reach the hub
+by themselves.
 
 ## Pulse Run: when something is wrong
 

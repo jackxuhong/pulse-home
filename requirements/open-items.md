@@ -7,7 +7,6 @@ item once it is settled, and record the outcome where it belongs. Numbers are no
 
 | # | Repo | Item | Suggested fix |
 |---|---|---|---|
-| 1 | run | **A new build can't be installed over an old one.** CI makes a new debug signing key for each build; the 1.0.0 and 1.1.0 builds have different certificates. Android refuses such an update, and uninstalling first deletes the history, settings and unsent runs on the console. | Make one release key, keep it as a GitHub secret, sign every build with it. The first build with it still needs one uninstall. **Parked on 2026-12-22:** Pulse Run is in daily use, so it isn't changed for now. |
 | 3 | hub, run | **No broker comes with the hub,** but Pulse Run has live data on by default and expects a broker on the hub's host. | Decide whether the hub's setup includes one. Until then, follow [operations/hub.md](../operations/hub.md#mqtt-broker). |
 
 ## Settle before writing Pulse Ride or Pulse Timer

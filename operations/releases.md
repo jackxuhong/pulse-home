@@ -9,27 +9,33 @@
 | pulse-ride | Builds, runs the self-checks, draws every screen, tries the installer, syncs with a stand-in hub and checks each record with the hub's own code, keeps the zip and the pictures with the run | Also makes a GitHub release with the zip, which installed tablets offer as an update |
 | pulse-timer | Builds, runs the self-checks, draws every screen, tries the installer, sends workouts to a real Pulse Hub, keeps the zip and the pictures with the run | Also makes a GitHub release with the zip, which installed tablets offer as an update |
 
-Pulse Timer has [releases](https://github.com/jackxuhong/pulse-timer/releases) since 1.0.0. The other repos have no version
-tag yet, so no published images or releases.
+Pulse Timer, Pulse Ride and Pulse Run publish releases on their GitHub pages. Pulse Hub has no version tag yet, so it has no
+published image.
 
 ## Make a release
 
 **Pulse Timer** does it by itself: on its **Actions** tab pick **release**, then **Run workflow**, and choose patch, minor or
 major. Tablets offer the new version the next time the app starts. For the others:
 
-1. For Pulse Run, settle the signing key first ([open item 1](../requirements/open-items.md)).
-2. Set the version:
+1. Set the version:
    - **hub:** `version` in `package.json` and `VERSION` in `server/app.js`; they must match.
    - **run:** `versionName` in `app/build.gradle.kts`, and raise `versionCode` by one.
-3. Merge to `main` and wait for a green build.
-4. Tag it and push the tag:
+2. Merge to `main` and wait for a green build.
+3. Tag it and push the tag:
    ```sh
    git tag v0.1.0 && git push origin v0.1.0
    ```
-5. The first time for the hub, check on GitHub whether the package is public or private. A private one needs
+4. The first time for the hub, check on GitHub whether the package is public or private. A private one needs
    `docker login ghcr.io` on the server.
-6. Upgrade the [hub](hub.md#upgrade) or the [console](devices.md#pulse-run-update). With a published image, use
+5. Upgrade the [hub](hub.md#upgrade) or the [console](devices.md#pulse-run-update). With a published image, use
    `docker pull` instead of building, and name the version rather than `latest`.
+
+### Pulse Run's signing key
+
+Every Pulse Run build on GitHub is signed with one release key, so updates install over each other. It is kept in two
+secrets of the `pulse-run` repo; see
+[Signing](https://github.com/jackxuhong/pulse-run/blob/main/README.md#signing). Keep a backup of the keystore and its
+password outside GitHub: a lost key means every console has to uninstall again.
 
 ## When a change touches more than one repo
 
