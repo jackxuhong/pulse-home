@@ -18,6 +18,8 @@ What each app must do on top of the [shared requirements](shared.md). **Done** m
 | H-10 | Export to FIT/TCX, for Strava | Later |
 | H-11 | Live data: broker, and live view on the hub | Later |
 | H-12 | Coaching | Later |
+| H-13 | Weekly and monthly summary emails, for people who turn them on | Done |
+| H-14 | A private link per person, to change their own email choices | Done |
 
 ## Pulse Run
 

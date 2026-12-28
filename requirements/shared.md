@@ -12,7 +12,7 @@ and see [open items](open-items.md) · **–** = doesn't apply
 | S-2 | A device has a Guest, whose workouts never leave it | – | Done | Done | Done |
 | S-3 | A device can keep people of its own; they stay on it. Regulars are added on the hub ([decision 17](../architecture/decisions.md)) | – | Done | Done | Done |
 | S-4 | A promoted person or exercise waits for an admin's approval | Done | – | – | – |
-| S-5 | A person's email never reaches a device | Done | Done | Done | Done |
+| S-5 | A person's email address and email choices never reach a device | Done | Done | Done | Done |
 | S-6 | Names show in the app's language when the hub has one | Done | No | Done | Done |
 | **Workouts** | | | | | |
 | S-7 | Finished workouts are sent as [`pulse.workout/1`](../architecture/workout-record.md) | Done | Done | Done | Done |

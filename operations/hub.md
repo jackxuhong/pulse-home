@@ -54,8 +54,29 @@ Restarting doesn't reload the file. After a change, remove the container and sta
 | `PULSE_CLOCK_TOLERANCE_S` | `120` | Device clocks further off than this are corrected |
 | `PULSE_MAX_UPLOAD` | `25mb` | Largest upload, imports included |
 | `PULSE_LOG_REQUESTS` | on | `false` stops logging API calls |
+| `PULSE_RESEND_KEY` | none | [Resend](https://resend.com) API key. Without it the hub sends no email |
+| `PULSE_MAIL_FROM` | none | Sender, e.g. `Pulse Hub <pulse@example.com>`. Needed with a key |
+| `PULSE_PUBLIC_URL` | none | The hub's address, for links in emails. Needed with a key |
+| `PULSE_TIMEZONE` | none | Such as `Europe/London`: when a day, week and month start. Needed with a key |
 | `PORT`, `HOST` | `8080`, `0.0.0.0` | Where it listens inside the container |
 | `PULSE_WEB_DIR` | built in | Where the web page's files are; not needed normally |
+
+## Summary emails
+
+Optional. The hub sends them through Resend, on Mondays and on the 1st at 08:00, or up to two days late if it was off.
+
+1. Make an API key at Resend that can only send, and put the four settings above in the settings file. Never put the key
+   in a repo or an issue.
+2. Start the container again, as after any change to the settings.
+3. On the person's page, as admin: add their email address, then give them their **private link**. Only they can turn
+   the emails on.
+4. **Send a test** on the same page sends the last summary once more.
+
+- **Sender.** To write to anyone, verify your own domain at Resend. Without one, send from `onboarding@resend.dev`,
+  which delivers only to the address of your Resend account.
+- **Links** in the emails work only on the home network, or through a VPN into it. Don't open the hub to the internet.
+- **A forwarded email** passes on the private link. **Reset link** on the person's page makes a new one.
+- **Failures** are on the **Admin** page. The hub tries again every hour while the email is due, up to 12 times.
 
 ## Back up
 
