@@ -1,6 +1,6 @@
 # Running the device apps
 
-Pulse Run and Pulse Ride have a first version. Add Pulse Timer here when it has one.
+All three device apps have a first version.
 
 ## Pulse Ride: install
 
@@ -35,6 +35,31 @@ On the home screen, tap **Settings**:
 | A person isn't there | Lists refresh about every 10 minutes, and show approved people only | Approve them on the hub, then **Sync now** on the home screen's Settings |
 | A ride isn't on the hub | Guest, a person kept on the tablet, a simulated ride, or under a minute of the main part | The summary screen's note says whether it went |
 | *N refused by the hub* | The hub couldn't take those records | They're kept in `Data\Outbox` as `.refused`; look in the [hub's log](hub.md#when-something-is-wrong) |
+
+## Pulse Timer: install and set up
+
+Pulse Timer's own [RELEASING.md](https://github.com/jackxuhong/pulse-timer/blob/main/docs/RELEASING.md) has the full steps.
+In short:
+
+1. Download `PulseTimer-<version>.zip` from the repo's Releases, or from the newest run on **Actions → build**
+   (**pulse-timer**), unzip it on the tablet and run `install.cmd`. Close Pulse Timer and GymClock first. The first install
+   copies GymClock's data and leaves GymClock as it was.
+2. Settings → **Pulse Hub**: type the hub's address, like `http://<server>:8080`, and tap **Connect**.
+3. Tap **Link** next to each person who trains here, and say who they are on this tablet.
+4. End a workout of at least 30 seconds and look for it on the hub's web page. Then **Send older workouts** if you want the
+   earlier ones there too. The hub never changes a workout it already has, so check the first one before.
+
+**Updates:** when a newer release is out, the app offers it at start, or when you tap **Check for updates** in Settings. It
+keeps all data. Nothing needs copying to the tablet after the first install.
+
+## Pulse Timer: when something is wrong
+
+| What you see | Likely cause | Do |
+|---|---|---|
+| *Can't reach the hub* | Wrong address, or the hub is down | Open `http://<server>:8080/api/v1/health` in the tablet's browser. Workouts wait safely meanwhile |
+| A person isn't listed | The list refreshes every 10 minutes, and shows approved people only | Approve them on the hub, then tap **Connect** again |
+| A workout isn't on the hub | Guest, or someone not linked; or it was ended in its first 30 seconds, which isn't saved at all | Look at it in History: it says on the hub, waiting, or not accepted |
+| *N not accepted* | The hub couldn't take those records | They stay in History. **Send older workouts** tries them again; the [hub's log](hub.md#when-something-is-wrong) may say why |
 
 ## Pulse Run: install
 

@@ -116,6 +116,23 @@ Two things to know when reading Pulse Run's data:
 
 A record can have both `samples` and `strength`.
 
+## Pulse Timer's records
+
+Pulse Timer sends a strength session as `"activity": "strength"` with `strength.sets`. Every other timer is
+`"activity": "timer"`, `"kind": "other"`, with the timer as its `program` (`kind` is the mode, `name` its name) and a
+summary block:
+
+```json
+"timer": {"mode": "tabata", "warmup_s": 10, "work_s": 20, "rest_s": 10, "rounds": 8, "rounds_done": 6}
+```
+
+- `mode` is `stopwatch`, `countdown`, `amrap`, `emom`, `tabata` or `custom`. Fields the mode doesn't use are left out.
+- `rounds` is the plan; `rounds_done` is what was done.
+- `custom` has `sets`, `set_rest_s` and `steps`: `[{"kind": "work", "s": 40, "name": "Row"}, …]`, one round of them.
+- `laps_ms` is each lap's time in ms, counted from the end of the warm-up.
+- `duration_s` is the whole workout here, warm-up included, as the tablet shows it.
+- `rest_s` on a set is the rest that was planned after it.
+
 ## Replies
 
 `201` stored · `409` already stored, count it as sent · `422` problems, listed in `details` · `400` not JSON ·

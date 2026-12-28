@@ -72,6 +72,21 @@ Pulse Ride follows the rules above, with these choices of its own (in `src/hub.c
 - **Simulator:** rides on the `--sim` bike are marked `simulated` in their CSV and never sent.
 - **Not yet:** live data over MQTT ([open item 7](../requirements/open-items.md)).
 
+## How Pulse Timer does it
+
+In `src/hub.cpp`, and "talking to the hub" in `src/main.cpp`:
+
+- **Settings:** Settings → **Pulse Hub** has the address; none is built in. The device name is `gym-tablet`, changed only
+  in `Data\settings.txt`.
+- **People:** hub people aren't added by themselves. **Link** asks who each one is on the tablet: someone already there, who
+  keeps their history, or someone new. Their name then comes from the hub in the app's language.
+- **Workouts:** no separate outbox. Each workout in the history is marked waiting, sent or refused. They are sent after a
+  workout, at start and every minute while the hub is down, but never during a workout.
+- **Earlier workouts:** **Send older workouts** marks those of linked people as waiting.
+- **Checks:** it asks for the people first, and sends only if that is a real hub's reply. Redirects are off. So another web
+  server at that address can't look like a success.
+- **Not yet:** live data over MQTT ([open item 7](../requirements/open-items.md)).
+
 ## Clock correction
 
 Some devices have no internet time. If `device_time_ms` differs from the hub's clock by more than 2 minutes

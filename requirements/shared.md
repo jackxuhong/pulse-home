@@ -8,25 +8,25 @@ and see [open items](open-items.md) · **–** = doesn't apply
 | ID | Requirement | Hub | Run | Ride | Timer |
 |---|---|---|---|---|---|
 | **People** | | | | | |
-| S-1 | People are managed on the hub; devices download and cache them | Done | Done | Done | Planned |
-| S-2 | A device has a Guest, whose workouts never leave it | – | Done | Done | Planned |
-| S-3 | A device can keep people of its own, sent to the hub only when the user promotes them | Done | Part | Part | Planned |
+| S-1 | People are managed on the hub; devices download and cache them | Done | Done | Done | Done |
+| S-2 | A device has a Guest, whose workouts never leave it | – | Done | Done | Done |
+| S-3 | A device can keep people of its own, sent to the hub only when the user promotes them | Done | Part | Part | Part |
 | S-4 | A promoted person or exercise waits for an admin's approval | Done | – | – | – |
-| S-5 | A person's email never reaches a device | Done | Done | Done | Planned |
-| S-6 | Names show in the app's language when the hub has one | Done | No | Done | Planned |
+| S-5 | A person's email never reaches a device | Done | Done | Done | Done |
+| S-6 | Names show in the app's language when the hub has one | Done | No | Done | Done |
 | **Workouts** | | | | | |
-| S-7 | Finished workouts are sent as [`pulse.workout/1`](../architecture/workout-record.md) | Done | Done | Done | Planned |
-| S-8 | A device works fully with the hub down, and sends waiting workouts later | – | Done | Done | Planned |
-| S-9 | Sending a workout twice never duplicates or changes it | Done | Done | Done | Planned |
+| S-7 | Finished workouts are sent as [`pulse.workout/1`](../architecture/workout-record.md) | Done | Done | Done | Done |
+| S-8 | A device works fully with the hub down, and sends waiting workouts later | – | Done | Done | Done |
+| S-9 | Sending a workout twice never duplicates or changes it | Done | Done | Done | Done |
 | S-10 | Warm-up and cool-down are left out of the stats | – | Done | Part | – |
 | S-11 | Test and simulator workouts stay out of real history | Done | Done | Done | – |
-| S-12 | Start times are right even when a device clock is off | Done | Done | Done | Planned |
-| S-13 | Older history can be brought in once, without duplicates | Part | – | Done | Planned |
+| S-12 | Start times are right even when a device clock is off | Done | Done | Done | Done |
+| S-13 | Older history can be brought in once, without duplicates | Part | – | Done | Done |
 | **Units and look** | | | | | |
-| S-14 | Stored in metric; shown in metric or imperial | Done | Done | Part | Planned |
-| S-15 | Weights show in the unit they were lifted in | Done | – | – | Planned |
+| S-14 | Stored in metric; shown in metric or imperial | Done | Done | Part | Done |
+| S-15 | Weights show in the unit they were lifted in | Done | – | – | Part |
 | S-16 | Layouts come from the real screen size; nothing is stretched | – | Done | Part | Planned |
-| S-17 | The Pulse look: amber on dark slate, one palette (below) | Done | Done | Done | Planned |
+| S-17 | The Pulse look: amber on dark slate, one palette (below) | Done | Done | Done | Done |
 | **Live data** | | | | | |
 | S-18 | Live state over MQTT, found by Home Assistant on its own | – | Done | Planned | Planned |
 | **Safety, privacy and access** | | | | | |
@@ -45,8 +45,9 @@ Notes:
   S-14, metric only. S-16, one 1366x768 layout scaled evenly to the screen, with bars at the sides if the shape differs:
   nothing is stretched, but nothing reflows either. The hub link has been tried only against a stand-in hub in CI.
 - **S-13, Hub:** the importer reads Pulse JSON only. The older apps' CSV files need a sample export from each device.
-- **S-6, S-12, S-14, S-15, S-19 for Ride and Timer:** these follow from the hub's design but aren't spelled out in those
-  repos' scopes. Confirm them at review.
+- **Timer (2026-12-27):** S-3, people kept on the tablet stay there, but there is no way to promote one. S-15, weights are
+  sent in the unit chosen in Settings at the time of sending, not at the time of the lift. The hub link has been tried on
+  the tablet and against the real hub's code in CI.
 
 ## Palette
 

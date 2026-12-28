@@ -70,7 +70,8 @@ works with the hub in [device-integration.md](../architecture/device-integration
 ## Pulse Timer
 
 Ported from [GymClock](https://github.com/jackxuhong/gym_clock) 2.3.0. **Ported** = in the code, and the app runs on the
-tablet; each function hasn't been checked there one by one.
+tablet; each function hasn't been checked there one by one. **Done** for the hub link = tried on the tablet, and in CI
+against the real hub's code.
 
 | ID | Requirement | State |
 |---|---|---|
@@ -79,7 +80,10 @@ tablet; each function hasn't been checked there one by one.
 | T-3 | Count laps and rounds as you go | Ported |
 | T-4 | Log lifts by exercise and set | Ported |
 | T-5 | The languages of today's app | Ported |
+| T-8 | Hub link: people from the hub, finished workouts sent, waiting while it is down; its address in Settings | Done |
 | T-6 | Live data: time left, round, what's next | Planned |
-| T-7 | Send old sessions from the tablet to the hub | Planned |
+| T-7 | Send old sessions from the tablet to the hub | Done |
 
-Not in scope: heart rate. How lifts are sent is an [open item](open-items.md).
+Not in scope: heart rate. Its records are described in
+[workout-record.md](../architecture/workout-record.md#pulse-timers-records), and how it works with the hub in
+[device-integration.md](../architecture/device-integration.md#how-pulse-timer-does-it).

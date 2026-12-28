@@ -7,11 +7,15 @@
 | pulse-hub | Tests against Postgres 16, builds the web page and the image | Also publishes `ghcr.io/jackxuhong/pulse-hub:<tag>` and `:latest` |
 | pulse-run | Unit tests, builds the APK and keeps it with the run | Also makes a GitHub release with the APK |
 | pulse-ride | Builds, runs the self-checks, draws every screen, tries the installer, syncs with a stand-in hub and checks each record with the hub's own code, keeps the zip and the pictures with the run | Also makes a GitHub release with the zip, which installed tablets offer as an update |
-| pulse-timer | Nothing yet | Nothing yet |
+| pulse-timer | Builds, runs the self-checks, draws every screen, tries the installer, sends workouts to a real Pulse Hub, keeps the zip and the pictures with the run | Also makes a GitHub release with the zip, which installed tablets offer as an update |
 
-No repo has a version tag yet, so there are no published images or releases.
+Pulse Timer has [releases](https://github.com/jackxuhong/pulse-timer/releases) since 1.0.0. The other repos have no version
+tag yet, so no published images or releases.
 
 ## Make a release
+
+**Pulse Timer** does it by itself: on its **Actions** tab pick **release**, then **Run workflow**, and choose patch, minor or
+major. Tablets offer the new version the next time the app starts. For the others:
 
 1. For Pulse Run, settle the signing key first ([open item 1](../requirements/open-items.md)).
 2. Set the version:
