@@ -10,7 +10,7 @@ and see [open items](open-items.md) · **–** = doesn't apply
 | **People** | | | | | |
 | S-1 | People are managed on the hub; devices download and cache them | Done | Done | Done | Done |
 | S-2 | A device has a Guest, whose workouts never leave it | – | Done | Done | Done |
-| S-3 | A device can keep people of its own, sent to the hub only when the user promotes them | Done | Part | Part | Part |
+| S-3 | A device can keep people of its own; they stay on it. Regulars are added on the hub ([decision 17](../architecture/decisions.md)) | – | Done | Done | Done |
 | S-4 | A promoted person or exercise waits for an admin's approval | Done | – | – | – |
 | S-5 | A person's email never reaches a device | Done | Done | Done | Done |
 | S-6 | Names show in the app's language when the hub has one | Done | No | Done | Done |
@@ -37,15 +37,14 @@ and see [open items](open-items.md) · **–** = doesn't apply
 
 Notes:
 
-- **S-3, Run:** device-only people work, but there is no way to promote one in the app yet.
-- **Ride (2026-12-23):** S-2, Guest rides aren't kept at all. S-3, people kept on the tablet stay there, but there is
-  no way to promote one; a hub person with the same name takes them over. S-6, the app is in English, so it shows
+- **Ride (2026-12-23):** S-2, Guest rides aren't kept at all. S-3, a hub person with the same name as
+  one on the tablet takes them over. S-6, the app is in English, so it shows
   `names.en`, or else `name`. S-10, the records count the main part only, but the summary screen and the saved CSV
   include warm-up and cool-down ([open item 17](open-items.md)). S-11, `--sim` rides are marked and never sent.
   S-14, metric only. S-16, one 1366x768 layout scaled evenly to the screen, with bars at the sides if the shape differs:
   nothing is stretched, but nothing reflows either. The hub link has been tried only against a stand-in hub in CI.
 - **S-13, Hub:** the importer reads Pulse JSON only. The older apps' CSV files need a sample export from each device.
-- **Timer (2026-12-27):** S-3, people kept on the tablet stay there, but there is no way to promote one. S-15, weights are
+- **Timer (2026-12-27):** S-15, weights are
   sent in the unit chosen in Settings at the time of sending, not at the time of the lift. The hub link has been tried on
   the tablet and against the real hub's code in CI.
 

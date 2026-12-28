@@ -21,8 +21,11 @@ example. The full list of API calls is in [api.md](api.md).
 | Person | Kept on device | Sent to the hub |
 |---|---|---|
 | From the hub | Yes | Yes |
-| Device-only | Yes | Not until promoted |
+| Device-only | Yes | No |
 | Guest | Yes | Never |
+
+No app sends people to the hub: regulars are added on the hub, everyone else uses Guest
+([decision 17](decisions.md)). The hub's API still has the call.
 
 **Promoting** a device-only person or exercise is always the user's choice:
 
@@ -65,7 +68,7 @@ Pulse Ride follows the rules above, with these choices of its own (in `src/hub.c
   hub renames the folder. Someone the hub stops listing is kept, with their rides, as a person on the tablet only.
   Someone with **another name** on the tablet is linked by hand, in Settings → **Link people** (from 0.11.0): their rides
   move to the hub person's folder and the old person is removed. It can't be undone.
-  There is no "promote to hub" yet: add the person on the hub with the same name instead.
+  To put someone from the tablet on the hub, add them there with the same name.
 - **Rides:** a hub person's finished ride is saved as its CSV first, then built into a record in `Data\Outbox\`.
   The outbox is sent after each ride, at start and every minute. Ids of rides the hub has go into `Outbox\sent.txt`;
   a ride the hub refuses is kept as `.refused`.
