@@ -65,7 +65,8 @@ Everything is in the `pulse` database, so your usual Postgres backups cover it. 
 pg_dump -h <db-host> -U pulse -Fc pulse > pulse-$(date +%F).dump
 ```
 
-- Back up daily, and before every upgrade.
+- Back up daily from a scheduled job, and before every upgrade. Check that each dump can be read
+  (`pg_restore -f /dev/null <file>`) before deleting old ones, and keep about 30.
 - Keep a copy on another machine, readable only by you. It holds the family's personal data.
 - Keep `/srv/pulse-hub.env` somewhere safe too, such as a password manager.
 
@@ -85,7 +86,8 @@ and start the container again. Drop the old database only once you're sure.
 Workouts uploaded after the backup are gone from the hub, and Pulse Run doesn't send them again: it clears its outbox
 once the hub has accepted a run. The run stays in the console's own history.
 
-Try a restore once before you need one. These steps have not been tested against a live database yet.
+Try a restore once before you need one. On 2026-12-28 a dump of a live hub was restored into an empty Postgres 16, and
+every table matched. Switching the hub over to a restored database has not been tried.
 
 ## Upgrade
 
