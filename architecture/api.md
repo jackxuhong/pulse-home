@@ -26,6 +26,8 @@ an admin assigns them in the web page. Workouts for a person in the recycle bin 
 | Call | What it does |
 |---|---|
 | `GET /workouts` | Newest first. Query: `profile` (id or `none`), `kind`, `activity`, `from`, `to`, `before` (ISO date or ms), `simulated=include|only` (simulator runs are left out by default), `limit` (≤ 500). |
+| `GET /profiles/:id/history` | `{workouts: [...]}`, oldest first, all of them unless `from` or `to` is given: `id, kind, activity, program, source, units, started_at, duration_s, moving_s, distance_m, calories_kcal, climb_m, hr_avg, hr_max, hr_zone_s, avg_speed_kmh, avg_power_w, avg_incline_pct, set_count`. No simulator runs. For the charts. |
+| `GET /profiles/:id/sets` | `{sets: [...]}`, the same way: `workout_id, started_at, exercise_id, exercise, body_part, reps, weight_kg, weight_value, weight_unit, duration_s`. A set sent with only a name is matched to the library by name; `exercise_id` and `body_part` are `null` when it isn't there. |
 | `GET /workouts/:id` | Core fields, `samples: {fields, rows}` (only columns with data; `t_ms` from the start), `sets: [...]`. |
 | `GET /workouts/:id/raw` | The record exactly as the device sent it. |
 | `GET /summary` | Per person: workouts and seconds in the last 7 and 30 days, all-time count, last workout; plus the unassigned count. |
