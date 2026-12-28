@@ -63,6 +63,8 @@ Pulse Ride follows the rules above, with these choices of its own (in `src/hub.c
   A person already on the tablet is linked to the hub person with the **same name** (any case), so their earlier rides
   become that person's. Name, age and weight then come from the hub and can't be changed on the tablet; a rename on the
   hub renames the folder. Someone the hub stops listing is kept, with their rides, as a person on the tablet only.
+  Someone with **another name** on the tablet is linked by hand, in Settings → **Link people** (from 0.11.0): their rides
+  move to the hub person's folder and the old person is removed. It can't be undone.
   There is no "promote to hub" yet: add the person on the hub with the same name instead.
 - **Rides:** a hub person's finished ride is saved as its CSV first, then built into a record in `Data\Outbox\`.
   The outbox is sent after each ride, at start and every minute. Ids of rides the hub has go into `Outbox\sent.txt`;
