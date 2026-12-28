@@ -14,7 +14,7 @@ What each app must do on top of the [shared requirements](shared.md). **Done** m
 | H-6 | Keep each record exactly as sent | Done |
 | H-7 | Import older workouts, with a check before anything is stored | Part: Pulse JSON only |
 | H-8 | Runs as one container against an existing Postgres; updates its own tables | Done |
-| H-9 | Reports: trends and heart-rate zones per person | Later |
+| H-9 | Reports: training calendar, weekly time by activity and heart-rate zone, strength progress, body-part balance and cardio fitness per person | Done |
 | H-10 | Export to FIT/TCX, for Strava | Later |
 | H-11 | Live data: broker, and live view on the hub | Later |
 | H-12 | Coaching | Later |
