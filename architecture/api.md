@@ -41,6 +41,20 @@ an admin assigns them in the web page. Workouts for a person in the recycle bin 
 | `POST /admin/login` | `{password}` → `{token, expires_at}`. Five wrong tries from one address in ten minutes locks it out for ten minutes (`429`). |
 | `POST /admin/password` (admin) | `{current, password}`. Not available when the password comes from `PULSE_ADMIN_PASSWORD`. |
 
+## Private links and email choices
+
+A person's **private link** is `<hub address>/#/me/<token>`. Send the token as `Authorization: Bearer <token>`. It works
+for that person's own calls below and nothing else, until an admin resets it. Devices don't use these calls.
+
+| Call | What it does |
+|---|---|
+| `GET /me` (private link) | `{id}`: whose link it is. `401` if it was reset or the person was deleted. |
+| `GET /profiles/:id/mail` (private link or admin) | `{configured, has_address, weekly, monthly}`. An admin also gets `link_path`, the private link without the hub's address. |
+| `PATCH /profiles/:id/mail` (private link or admin) | `{weekly?, monthly?}`, true or false. An admin can only turn them off (`403`). |
+| `POST /profiles/:id/mail/test` (admin) | Sends the last summary again, marked as a test. Only to someone who has turned emails on (`409`). |
+| `POST /profiles/:id/link/reset` (admin) | Makes a new link; the old one stops working. |
+| `GET /mail/status` (admin) | `{configured, log}`: the latest 20 emails, each `sent`, `failed` with its `error`, or `sending`. |
+
 ## Changes (admin)
 
 | Call | What it does |

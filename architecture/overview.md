@@ -1,7 +1,7 @@
 # Architecture overview
 
 Pulse is a set of home-gym apps, each on its own machine, around one server on the home network. There is no cloud
-service.
+service. The one thing that can leave the home is a summary email, for people who turn it on.
 
 ```mermaid
 flowchart LR
@@ -18,6 +18,7 @@ flowchart LR
   browser[Browser]
   ha[Home Assistant]
   zwift["Zwift and similar"]
+  resend["Resend<br/>(email, optional)"]
 
   run -->|HTTP| hub
   ride -->|HTTP| hub
@@ -26,6 +27,7 @@ flowchart LR
   ride -.->|live data| mqtt
   timer -.->|live data| mqtt
   hub --> pg
+  hub -->|opt-in summary emails| resend
   browser -->|HTTP| hub
   ha -->|subscribes| mqtt
   run -->|"Bluetooth, read only"| zwift
@@ -99,6 +101,7 @@ erDiagram
 | `workouts` | One row per workout: shared core in columns, summary block in `details`, the original in `raw` |
 | `workout_samples` | One row per data point; unknown columns go in `extra` |
 | `workout_sets` | One row per set, with kilograms and the weight and unit as lifted |
+| `mail_log` | One row per summary email, so none is sent twice |
 | `settings` | Admin password hash and session secret |
 | `schema_migrations` | Migrations already applied |
 
@@ -114,6 +117,7 @@ recycle bin) and are removed for good after 30 days by default. The schema itsel
 | See a person's email | No | Yes |
 | Upload a workout; send a person or exercise for approval | Yes | Yes |
 | Add, edit, approve, delete, restore, import | No | Yes |
+| Turn a person's summary emails on | Only with that person's private link | Turn off only |
 
 **The home network is the security boundary.** Traffic is plain HTTP and MQTT, so the admin password and heart-rate data
 cross the network unencrypted, and anyone on it can read the family's history. Don't expose port 8080 or 1883 to the
