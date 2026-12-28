@@ -80,11 +80,14 @@ In `src/hub.cpp`, and "talking to the hub" in `src/main.cpp`:
   in `Data\settings.txt`.
 - **People:** hub people aren't added by themselves. **Link** asks who each one is on the tablet: someone already there, who
   keeps their history, or someone new. Their name then comes from the hub in the app's language.
+- **Exercises:** the tablet keeps a copy of the hub's list, without cardio. Ones it already has are linked by name and keep
+  their translated names; the others are added under the hub's one name. One deleted on the hub is hidden, and its history
+  stays. Changing the hub's address clears the links, and they are made again by name.
 - **Workouts:** no separate outbox. Each workout in the history is marked waiting, sent or refused. They are sent after a
   workout, at start and every minute while the hub is down, but never during a workout.
 - **Earlier workouts:** **Send older workouts** marks those of linked people as waiting.
-- **Checks:** it asks for the people first, and sends only if that is a real hub's reply. Redirects are off. So another web
-  server at that address can't look like a success.
+- **Checks:** it asks for the people and exercises first, and sends only if those are a real hub's replies. Redirects are
+  off. So another web server at that address can't look like a success.
 - **Not yet:** live data over MQTT ([open item 7](../requirements/open-items.md)).
 
 ## Clock correction

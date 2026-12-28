@@ -8,7 +8,6 @@ item once it is settled, and record the outcome where it belongs. Numbers are no
 | # | Repo | Item | Suggested fix |
 |---|---|---|---|
 | 1 | run | **A new build can't be installed over an old one.** CI makes a new debug signing key for each build; the 1.0.0 and 1.1.0 builds have different certificates. Android refuses such an update, and uninstalling first deletes the history, settings and unsent runs on the console. | Make one release key, keep it as a GitHub secret, sign every build with it. The first build with it still needs one uninstall. **Parked on 2026-12-22:** Pulse Run is in daily use, so it isn't changed for now. |
-| 2 | hub | **Notes after values in `.env.example` break them.** Docker's `--env-file` keeps `# …` after a value as part of it. Removing only the first `#` from those lines turns off TLS (`PGSSL`), stops recycle-bin clean-up (`PULSE_BIN_DAYS`) and turns off clock correction (`PULSE_CLOCK_TOLERANCE_S`). | Put the notes on lines of their own, and have the hub refuse to start on a setting that isn't a number. |
 | 3 | hub, run | **No broker comes with the hub,** but Pulse Run has live data on by default and expects a broker on the hub's host. | Decide whether the hub's setup includes one. Until then, follow [operations/hub.md](../operations/hub.md#mqtt-broker). |
 
 ## Settle before writing Pulse Ride or Pulse Timer
@@ -32,8 +31,7 @@ item once it is settled, and record the outcome where it belongs. Numbers are no
 | 17 | ride | Warm-up and cool-down count in the totals on the summary screen and in the saved CSV. The records sent to the hub count the main part only, so the two can differ. |
 | 19 | ride | No way to promote a person kept on the tablet. A person already there is linked by name when the hub lists someone with the same name. |
 | 20 | ride, run, timer | Pulse Ride has `http://pulse-hub:8080` built in as the hub address; Pulse Run and Pulse Timer have none. Give the hub that DNS name, or set the address on each device. |
-| 21 | hub | The web page doesn't show a timer workout's mode, rounds or laps, though the record has them. |
-| 22 | timer | No way to promote a person or an exercise, and the hub's exercise library isn't used: exercises are sent by English name, and one the hub doesn't know is kept as text. |
+| 22 | timer | No way to promote a person or an exercise. A set of an exercise the hub doesn't have is kept as text. |
 
 ## Questions
 

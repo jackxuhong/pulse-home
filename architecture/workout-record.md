@@ -129,9 +129,11 @@ summary block:
 - `mode` is `stopwatch`, `countdown`, `amrap`, `emom`, `tabata` or `custom`. Fields the mode doesn't use are left out.
 - `rounds` is the plan; `rounds_done` is what was done.
 - `custom` has `sets`, `set_rest_s` and `steps`: `[{"kind": "work", "s": 40, "name": "Row"}, …]`, one round of them.
-- `laps_ms` is each lap's time in ms, counted from the end of the warm-up.
+- `laps_ms` is the time on the clock at the end of each lap, in ms from the end of the warm-up. A lap's own time is the
+  difference from the one before.
 - `duration_s` is the whole workout here, warm-up included, as the tablet shows it.
 - `rest_s` on a set is the rest that was planned after it.
+- A set has `exercise` and, from version 1.1.0, `exercise_id` when the exercise is linked to the hub's.
 
 ## Replies
 

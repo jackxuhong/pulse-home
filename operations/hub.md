@@ -22,7 +22,8 @@ You need Docker, and Postgres 13 or newer that the server can reach.
    sudo install -m 600 -o "$USER" .env.example /srv/pulse-hub.env
    ```
    Edit it: at least `PGHOST` and `PGPASSWORD`. **Put nothing after a value**, not even a `# note`: Docker would make it
-   part of the value.
+   part of the value. The hub won't start if a number setting isn't a number, or `PGSSL` isn't `true` or `false`;
+   `docker logs pulse-hub` names the setting.
 4. **Start it.**
    ```sh
    docker run -d --name pulse-hub --restart unless-stopped -p 8080:8080 --env-file /srv/pulse-hub.env pulse-hub
