@@ -26,6 +26,9 @@ On the home screen, tap **Settings**:
 4. **Send earlier rides** puts the rides already on the tablet of the people from the hub in the outbox. **Sync now**
    sends them at once instead of within a minute.
 
+**Updates:** when a newer release is out, the app offers it at start, or, from 0.12.0, when you tap **Check for updates**
+in Settings.
+
 ## Pulse Ride: when something is wrong
 
 | What you see | Likely cause | Do |
