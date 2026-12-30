@@ -31,7 +31,7 @@ Safety comes first. The rules, with their exact limits, are in
 | R-1 | Every rule in SAFETY.md holds, on the real motor board and on the simulator | Done |
 | R-2 | Drive belt and incline over USB (FitPro board); follow the console's START and STOP keys | Done |
 | R-3 | Free run | Done |
-| R-4 | Programs: Hills, Intervals, Pyramid, Long climb; 10-120 minutes, levels 1-5 | Done |
+| R-4 | Programs: Hills, Rolling hills, Intervals, Pyramid, Long climb; 10-120 minutes, levels 1-5 | Done |
 | R-5 | GPX routes: as recorded, reversed, there and back | Done |
 | R-6 | Programs and routes drive the incline; pace is only suggested | Done |
 | R-7 | Heart rate from a Bluetooth strap, or the hand grips, with zones | Done |
