@@ -29,6 +29,8 @@ and see [open items](open-items.md) · **–** = doesn't apply
 | S-17 | The Pulse look: amber on dark slate, one palette (below) | Done | Done | Done | Done |
 | **Live data** | | | | | |
 | S-18 | Live state over MQTT, found by Home Assistant on its own | – | Done | Planned | Planned |
+| **Heart rate** | | | | | |
+| S-23 | A heart-rate strap is connected only from the start of a workout to its end, so other apps can use it. A workout left paused for 2 minutes lets it go until it goes on | – | Done | Done | – |
 | **Safety, privacy and access** | | | | | |
 | S-19 | Nothing outside the app can control a machine | Done | Done | Done | – |
 | S-20 | Changing or deleting shared data needs the admin password | Done | – | – | – |
@@ -43,6 +45,7 @@ Notes:
   include warm-up and cool-down ([open item 17](open-items.md)). S-11, `--sim` rides are marked and never sent.
   S-14, metric only. S-16, one 1366x768 layout scaled evenly to the screen, with bars at the sides if the shape differs:
   nothing is stretched, but nothing reflows either. The hub link has been tried only against a stand-in hub in CI.
+- **S-23 (2026-12-29):** in the code of both apps, not yet tried with a real strap going from one to the other.
 - **S-13, Hub:** the importer reads Pulse JSON only. The older apps' CSV files need a sample export from each device.
 - **Timer (2026-12-27):** S-15, weights are
   sent in the unit chosen in Settings at the time of sending, not at the time of the lift. The hub link has been tried on

@@ -87,7 +87,7 @@ In **Settings** (the gear on the home screen):
 2. **This treadmill's name:** change it only if you have more than one. Do it before the first run, because it goes into
    every record and the Home Assistant sensors.
 3. **Live data to the hub:** needs the [MQTT broker](hub.md#mqtt-broker). Turn it off if you don't have one.
-4. **Heart-rate strap:** wear it, then pick it.
+4. **Heart-rate strap:** wear it, then pick it. It connects when a workout starts, not before.
 5. **Treadmill:** *Motor board only* is the clearest choice on a real console. *Automatic* uses the simulator if no board
    is found within about 6 seconds of starting.
 6. Warm-up, cool-down, easy pace, units, and starting with the console.
